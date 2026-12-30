@@ -382,8 +382,9 @@ function buildIndex() {
 <p class="lead">Slides, exercises, homework, and code for a one-week, hands-on introduction to ROS. It starts at “what is ROS?” and ends with a simulated robot in Gazebo.</p>
 <section id="about" class="about">
 <h2>About this material</h2>
-<p>I am the author of this workshop. I wrote the slides, exercises, homework, and code for the ROS week of the Foundations Course at Hochschule Bonn-Rhein-Sieg (H-BRS), which ran from 23 to 27 September 2019. I added the services, actions, and project sessions for the March 2020 course. I have taught it more than once.</p>
-<p>The course repository still has the <a href="${ORIGINAL}">original material</a> and <a href="${HISTORY}">my commits</a>. This is my own copy, not an official H-BRS page. Figures from other sources are credited on the slides.</p>
+<p>I am the author of this workshop. I wrote the slides, exercises, homework, and code for the Foundations Course, the orientation course at Hochschule Bonn-Rhein-Sieg (H-BRS) university. Its ROS week ran from 23 to 27 September 2019. I added the services, actions, and project sessions for the March 2020 course. I have taught it more than once.</p>
+<p>This is my own copy, not an official H-BRS page. Figures from other sources are credited on the slides.</p>
+<p class="about-links"><a class="button" href="${ORIGINAL}">Original material</a><a class="button" href="${HISTORY}">My commits in the course repo</a></p>
 </section>
 <ol class="graph">
 ${list}

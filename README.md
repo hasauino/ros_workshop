@@ -6,9 +6,9 @@ Slides, exercises, homework, and code for a one-week, hands-on introduction to R
 
 ## About this material
 
-I am the author of this workshop. I wrote the slides, exercises, homework, and code for the ROS week of the Foundations Course at Hochschule Bonn-Rhein-Sieg (H-BRS), which ran from 23 to 27 September 2019. I added the services, actions, and project sessions for the March 2020 course. I have taught it more than once.
+I am the author of this workshop. I wrote the slides, exercises, homework, and code for the Foundations Course, the orientation course at Hochschule Bonn-Rhein-Sieg (H-BRS) university. Its ROS week ran from 23 to 27 September 2019. I added the services, actions, and project sessions for the March 2020 course. I have taught it more than once.
 
-The course repository still has the [original material](https://github.com/a2s-institute/foundations_course/tree/96548c90c127fa6b1dd61288a423f6832180a625/content/ros) and [my commits](https://github.com/a2s-institute/foundations_course/commits/master/content/ros?author=hasauino). This is my own copy, not an official H-BRS repository.
+**Original material:** the course repository still has the [original version](https://github.com/a2s-institute/foundations_course/tree/96548c90c127fa6b1dd61288a423f6832180a625/content/ros) and [my commits](https://github.com/a2s-institute/foundations_course/commits/master/content/ros?author=hasauino). This is my own copy, not an official H-BRS repository.
 
 ## Sessions
 
