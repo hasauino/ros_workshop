@@ -1,5 +1,5 @@
 // Builds the static site into ../dist from the workshop material in this repo.
-// Needs pdftoppm, pdftotext and pdfinfo (poppler) on the PATH.
+// Needs pdftoppm and pdftotext (poppler), and zip, on the PATH.
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
@@ -25,7 +25,8 @@ const SESSIONS = [
     summary:
       'What ROS is and is not, why it exists, and the ideas everything else builds on: packages, nodes, the master, topics, services, actions, parameters, and bags.',
     deck: 'introduction',
-    pages: [{ file: 'bashrc.md', slug: 'bashrc', title: 'What is .bashrc?' }],
+    pages: [{ file: 'bashrc.md', slug: 'bashrc', title: 'What is .bashrc?', summary: 'What the file does and when it runs.' }],
+    more: { title: 'Extra' },
   },
   {
     dir: '02_nodes_topics_messages',
@@ -34,16 +35,41 @@ const SESSIONS = [
     title: 'Nodes, Topics, and Messages',
     date: 'September 2019',
     summary:
-      'Create a package, write publishers and subscribers in Python, start them with launch files, then handle names, parameters, and custom messages.',
+      'Create a package, write publishers and subscribers in Python, start them with launch files, then handle names, parameters, and custom messages. The homework puts it together on an occupancy grid map.',
     deck: 'nodes_topics_messages',
     docs: [
       { file: 'README.md', id: 'practical', title: 'Practical part' },
       { file: 'exercises.md', id: 'exercises', title: 'Exercises' },
     ],
     pages: [
-      { file: 'home_work/README.md', slug: 'homework', title: 'Homework: is this spot on the map free?' },
-      { file: 'home_work/occupancy_grid_maps.md', slug: 'occupancy-grid-maps', title: 'Occupancy grid maps' },
+      {
+        file: 'home_work/occupancy_grid_maps.md',
+        slug: 'occupancy-grid-maps',
+        title: 'Occupancy grid maps',
+        summary: 'Read this first: what the cells mean and how a map is stored in memory.',
+      },
+      {
+        file: 'home_work/README.md',
+        slug: 'homework',
+        title: 'Homework: query an occupancy grid map',
+        summary: 'The assignment, with a map to load in map_server and Rviz.',
+        pkg: 'home_work',
+      },
+      {
+        file: 'home_work_solution/README.md',
+        slug: 'homework-solution',
+        title: 'Homework solution',
+        summary: 'The idea, a demo, and the full package. Try it yourself first.',
+        pkg: 'home_work_solution',
+      },
     ],
+    more: {
+      title: 'Homework: occupancy grid maps',
+      intro:
+        'Robots often store their surroundings as an occupancy grid. Write a node that takes a map and a point picked in Rviz, and says whether that spot is free, occupied, or unknown. It uses everything from this session: subscribers, a custom message, parameters, and a launch file.',
+      image: { src: 'home_work/figures/occupancy_grid.png', alt: 'A living room seen from above, divided into a grid, then drawn as black occupied cells and white free cells' },
+    },
+    extra: 'homework on occupancy grid maps',
   },
   {
     dir: '03_services',
@@ -74,8 +100,26 @@ const SESSIONS = [
     title: 'Project Preparation',
     date: 'March 2020',
     summary:
-      'The tools you need before starting a project: logging, RViz, installing packages, and a KUKA youBot simulated in Gazebo.',
+      'The tools you need before starting a project: logging, RViz, installing packages, and a KUKA youBot simulated in Gazebo. Then two projects that make it drive.',
     docs: [{ file: 'README.md', id: 'guide', title: 'Guide' }],
+    pages: [
+      {
+        file: 'project_1/README.md',
+        slug: 'project-1',
+        title: 'Project 1: drive to a point',
+        summary: 'An action server that drives the youBot to a goal with a proportional controller.',
+        pkg: 'project_1',
+      },
+      {
+        file: 'project_2/README.md',
+        slug: 'project-2',
+        title: 'Project 2: follow a path',
+        summary: 'The same controller, extended to follow a sequence of points.',
+        pkg: 'project_2',
+      },
+    ],
+    more: { title: 'Projects', intro: 'Two projects for the simulated youBot, each with a sample solution.' },
+    extra: '2 projects with solutions',
   },
 ];
 
@@ -224,17 +268,18 @@ function deckHtml(s) {
 </section>`;
 }
 
-async function codeHtml(s) {
+/** Collapsible listing of the code in `srcDir` (a session folder or a ROS package). */
+async function codeHtml(srcDir) {
   const groups = [];
-  for (const [dir, label] of [['scripts', 'Scripts'], ['launch', 'Launch files']]) {
-    const full = path.join(ROOT, s.dir, dir);
-    const files = (await fs.readdir(full).catch(() => [])).filter((f) => /\.(py|launch)$/.test(f)).sort();
+  for (const [dir, label] of [['scripts', 'Scripts'], ['launch', 'Launch files'], ['msg', 'Messages'], ['action', 'Actions']]) {
+    const full = path.join(ROOT, srcDir, dir);
+    const files = (await fs.readdir(full).catch(() => [])).filter((f) => /\.(py|launch|msg|action)$/.test(f)).sort();
     if (!files.length) continue;
     const items = await Promise.all(files.map(async (f) => {
       const code = await fs.readFile(path.join(full, f), 'utf8');
       return `<details class="file" id="file-${slugify(f.replace(/\./g, '-'))}"><summary>${esc(f)}</summary>
-<pre><code class="hljs">${highlight(code.trimEnd(), f.endsWith('.py') ? 'python' : 'xml')}</code></pre>
-<p class="file-link"><a href="${REPO}/blob/main/${s.dir}/${dir}/${f}">View on GitHub</a></p></details>`;
+<pre><code class="hljs">${highlight(code.trimEnd(), { '.py': 'python', '.launch': 'xml' }[path.extname(f)])}</code></pre>
+<p class="file-link"><a href="${REPO}/blob/main/${srcDir}/${dir}/${f}">View on GitHub</a></p></details>`;
     }));
     groups.push(`<h3>${label}</h3>\n${items.join('\n')}`);
   }
@@ -267,20 +312,32 @@ async function buildSession(s, i) {
   for (const p of s.pages ?? []) {
     const srcFile = `${s.dir}/${p.file}`;
     const { html } = renderMarkdown(await fs.readFile(path.join(ROOT, srcFile), 'utf8'), { srcFile, base: '../../', shift: 0 });
+    if (p.pkg) {
+      const zip = path.join(DIST, s.slug, p.slug, `${p.pkg}.zip`);
+      await fs.mkdir(path.dirname(zip), { recursive: true });
+      await run('zip', ['-qrX', zip, p.pkg, '-x', '*.DS_Store'], { cwd: path.join(ROOT, s.dir) });
+    }
     await write(`${s.slug}/${p.slug}/index.html`, layout({
       title: `${p.title} | ROS Workshop`,
       description: `${p.title}. Part of the ${s.title} session of the ROS workshop.`,
       base: '../../',
       crumbs: `<p class="crumbs"><a href="../">← ${esc(s.title)}</a></p>\n`,
-      body: `<h1>${esc(p.title)}</h1>\n<div class="prose">${html}</div>`,
+      body: `<h1>${esc(p.title)}</h1>
+${p.pkg ? `<p><a class="button" href="${p.pkg}.zip">Download the package</a></p>\n` : ''}<div class="prose">${html}</div>
+${p.pkg ? await codeHtml(`${s.dir}/${p.pkg}`) : ''}
+<script src="../../deck.js" defer></script>`,
     }));
   }
   if (s.pages) {
-    parts.push(`<section id="more"><div class="section-head"><h2>${s.slug === 'introduction' ? 'Extra' : 'Homework'}</h2></div>
-<ul class="links">${s.pages.map((p) => `<li><a href="${p.slug}/">${esc(p.title)}</a></li>`).join('')}</ul></section>`);
-    toc.push(['more', s.slug === 'introduction' ? 'Extra' : 'Homework']);
+    const { title, intro, image } = s.more;
+    const id = slugify(title.split(':')[0]);
+    const img = image && rewrite(image.src, `${s.dir}/README.md`, base, '');
+    parts.push(`<section id="${id}"><div class="section-head"><h2>${esc(title)}</h2></div>
+${intro ? `<p>${esc(intro)}</p>` : ''}${image ? `<p><img class="figure" src="${img}" alt="${esc(image.alt)}" loading="lazy"></p>` : ''}
+<ul class="links">${s.pages.map((p) => `<li><a href="${p.slug}/">${esc(p.title)}</a><span>${esc(p.summary)}</span></li>`).join('')}</ul></section>`);
+    toc.push([id, title.split(':')[0]]);
   }
-  const code = await codeHtml(s);
+  const code = await codeHtml(s.dir);
   if (code) {
     parts.push(code);
     toc.push(['code', 'Code']);
@@ -305,8 +362,8 @@ function buildIndex() {
     const extras = [
       s.slides && `${s.slides.length} slides`,
       s.docs?.some((d) => d.id === 'exercises') && 'exercises',
-      s.slug === 'nodes-topics-messages' && 'homework',
       s.docs?.some((d) => d.id === 'guide') && 'guide',
+      s.extra,
     ].filter(Boolean);
     return `<li><a href="${s.slug}/"><span class="node">${s.node}</span>
 <span class="session"><strong>${esc(s.title)}</strong><span class="summary">${esc(s.summary)}</span>

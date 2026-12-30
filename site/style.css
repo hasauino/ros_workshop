@@ -72,7 +72,13 @@ li { margin: .3rem 0; }
 .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; margin: 3rem 0 1rem; }
 .section-head h2 { margin: 0; font-size: 1.5rem; }
 section { scroll-margin-top: 1rem; }
-.links { padding-left: 1.2rem; }
+.links { list-style: none; padding: 0; margin: 1.25rem 0 0; border-top: 1px solid var(--border); }
+.links li { margin: 0; padding: .8rem 0; border-bottom: 1px solid var(--border); }
+.links a { font-weight: 600; }
+.links span { display: block; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.figure { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); display: block; width: 100%; padding: .75rem; }
+.button { display: inline-block; margin-top: .6rem; font-size: .92rem; font-weight: 500; padding: .5rem .95rem; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
+.button:hover { color: var(--text); border-color: var(--muted); text-decoration: none; }
 .pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 
 /* Slides */

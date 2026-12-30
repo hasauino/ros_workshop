@@ -1,6 +1,8 @@
 # Homework assignment
 
-In this assignment, you are asked to create a node which, for a given coordinates and a given map, returns whether the given location is occupied (i.e. whether there is an obstacle), free, or unknown. This is needed when a robot wants to avoid obstacles or plan a safe path to a target location.
+In this assignment, you are asked to create a node which, for a given coordinates and a given map, returns whether the given location is occupied (i.e. whether there is an obstacle), free, or unknown. This is needed when a robot wants to avoid obstacles or plan a safe path to a target location. Below, a turtle uses an occupancy grid to plan its way around the walls:
+
+![A turtle navigating around walls, with its occupancy grid map in Rviz](figures/example.gif)
 
 ## Map file
 The map you will use for testing is shown below.

@@ -7,10 +7,10 @@ Slides, exercises, homework, and code from the hands-on ROS workshop I taught in
 | Session | Slides | Material |
 | :-- | :-- | :-- |
 | 1. Introduction to ROS | [PDF](01_introduction/presentation/introduction.pdf) | [What is `.bashrc`?](01_introduction/bashrc.md) |
-| 2. Nodes, Topics, and Messages | [PDF](02_nodes_topics_messages/presentation/nodes_topics_messages.pdf) | [Practical part](02_nodes_topics_messages/README.md), [exercises](02_nodes_topics_messages/exercises.md), [homework](02_nodes_topics_messages/home_work/README.md) |
+| 2. Nodes, Topics, and Messages | [PDF](02_nodes_topics_messages/presentation/nodes_topics_messages.pdf) | [Practical part](02_nodes_topics_messages/README.md), [exercises](02_nodes_topics_messages/exercises.md), homework on [occupancy grid maps](02_nodes_topics_messages/home_work/occupancy_grid_maps.md): [assignment](02_nodes_topics_messages/home_work/README.md) and [solution](02_nodes_topics_messages/home_work_solution/README.md) |
 | 3. Services | [PDF](03_services/presentation/services.pdf) | [Exercises](03_services/README.md) |
 | 4. Actions | [PDF](04_actions/presentation/actions.pdf) | [Exercises](04_actions/README.md) |
-| 5. Project Preparation | | [Guide](05_project_preparation/README.md) |
+| 5. Project Preparation | | [Guide](05_project_preparation/README.md), [project 1](05_project_preparation/project_1/README.md), [project 2](05_project_preparation/project_2/README.md) |
 
 The scripts and launch files used in the slides are in each session's `scripts` and `launch` folders.
 
