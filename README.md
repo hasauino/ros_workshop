@@ -1,8 +1,16 @@
 # ROS Workshop
 
-Slides, exercises, homework, and code from the hands-on ROS workshop I taught in 2019 and 2020.
+Slides, exercises, homework, and code for a one-week, hands-on introduction to ROS, by [Hassan Umari](https://hassan.umari.dev/).
 
 **Read it online: [hassan.umari.dev/ros_workshop](https://hassan.umari.dev/ros_workshop/)**
+
+## About this material
+
+I am the author of this workshop. I wrote the slides, exercises, homework, and code for the ROS week of the Foundations Course at Hochschule Bonn-Rhein-Sieg (H-BRS), which ran from 23 to 27 September 2019. I added the services, actions, and project sessions for the March 2020 course. I have taught it more than once.
+
+The course repository still has the [original material](https://github.com/a2s-institute/foundations_course/tree/96548c90c127fa6b1dd61288a423f6832180a625/content/ros) and [my commits](https://github.com/a2s-institute/foundations_course/commits/master/content/ros?author=hasauino). This is my own copy, not an official H-BRS repository.
+
+## Sessions
 
 | Session | Slides | Material |
 | :-- | :-- | :-- |

@@ -14,6 +14,9 @@ const run = promisify(execFile);
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 const REPO = 'https://github.com/hasauino/ros_workshop';
+const COURSE = 'https://github.com/a2s-institute/foundations_course';
+const ORIGINAL = `${COURSE}/tree/96548c90c127fa6b1dd61288a423f6832180a625/content/ros`;
+const HISTORY = `${COURSE}/commits/master/content/ros?author=hasauino`;
 
 const SESSIONS = [
   {
@@ -21,7 +24,7 @@ const SESSIONS = [
     slug: 'introduction',
     node: '/introduction',
     title: 'Introduction to ROS',
-    date: 'August 2019',
+    date: 'September 2019',
     summary:
       'What ROS is and is not, why it exists, and the ideas everything else builds on: packages, nodes, the master, topics, services, actions, parameters, and bags.',
     deck: 'introduction',
@@ -225,6 +228,7 @@ function layout({ title, description, base, body, crumbs = '' }) {
 <main class="wrap">
 ${crumbs}${body}
 </main>
+<footer class="site-footer"><p>Written by <a href="https://hassan.umari.dev/">Hassan Umari</a>. <a href="${base}#about">About this material</a></p></footer>
 </body>
 </html>
 `;
@@ -374,7 +378,13 @@ function buildIndex() {
     description: 'Slides, exercises, homework, and code from a hands-on ROS workshop by Hassan Umari.',
     base: '',
     body: `<h1>ROS Workshop</h1>
-<p class="lead">Slides, exercises, homework, and code from the hands-on ROS workshop I taught in 2019 and 2020. It starts at “what is ROS?” and ends with a simulated robot in Gazebo.</p>
+<p class="byline">By <a href="https://hassan.umari.dev/">Hassan Umari</a></p>
+<p class="lead">Slides, exercises, homework, and code for a one-week, hands-on introduction to ROS. It starts at “what is ROS?” and ends with a simulated robot in Gazebo.</p>
+<section id="about" class="about">
+<h2>About this material</h2>
+<p>I am the author of this workshop. I wrote the slides, exercises, homework, and code for the ROS week of the Foundations Course at Hochschule Bonn-Rhein-Sieg (H-BRS), which ran from 23 to 27 September 2019. I added the services, actions, and project sessions for the March 2020 course. I have taught it more than once.</p>
+<p>The course repository still has the <a href="${ORIGINAL}">original material</a> and <a href="${HISTORY}">my commits</a>. This is my own copy, not an official H-BRS page. Figures from other sources are credited on the slides.</p>
+</section>
 <ol class="graph">
 ${list}
 </ol>

@@ -39,7 +39,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
 .brand { font-weight: 600; color: var(--text); }
 .site-header nav { display: flex; gap: 1.4rem; font-size: .95rem; }
 .site-header nav a { color: var(--muted); }
-.wrap { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 5rem; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
 h1, h2, h3, h4, h5, h6 { line-height: 1.25; letter-spacing: -.015em; font-weight: 650; overflow-wrap: break-word; text-wrap: balance; }
 h1 { font-size: 1.9rem; margin: 0 0 .5rem; }
 h2 { font-size: 1.35rem; margin: 2.75rem 0 .75rem; }
@@ -50,6 +50,14 @@ p { margin: 0 0 1.1rem; }
 .crumbs { font-size: .9rem; margin-bottom: 1.5rem; }
 img { max-width: 100%; height: auto; }
 li { margin: .3rem 0; }
+
+.byline { margin: 0 0 .9rem; font-weight: 500; }
+.about { margin: 2rem 0 2.5rem; padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); font-size: .95rem; line-height: 1.6; }
+.about h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.about p { margin-bottom: .7rem; }
+.about p:last-child { margin-bottom: 0; }
+.site-footer { max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 3rem; font-size: .9rem; color: var(--muted); }
+.site-footer p { margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--border); }
 
 /* Session list, drawn as a chain of ROS nodes */
 .graph { list-style: none; padding: 0; margin: 2.25rem 0 0; }
