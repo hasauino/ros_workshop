@@ -1,0 +1,93 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemerosworkshop}[2026/12/30 ROS workshop slides]
+\mode<presentation>
+
+\RequirePackage{tikz}
+\RequirePackage[scaled]{helvet}
+
+%% Colours
+\definecolor{workshopblue}{RGB}{38,66,139}
+\hypersetup{colorlinks=false}
+\setbeamercolor{structure}{fg=workshopblue}
+\setbeamercolor{title}{fg=workshopblue}
+\setbeamercolor{subtitle}{fg=black}
+\setbeamercolor{author}{fg=black}
+\setbeamercolor{date}{fg=black}
+\setbeamercolor{frametitle}{fg=workshopblue}
+\setbeamercolor{framesubtitle}{fg=black}
+\setbeamercolor{footline}{fg=workshopblue}
+\setbeamercolor{section in toc}{fg=workshopblue}
+\setbeamercolor{caption name}{fg=workshopblue}
+\setbeamercolor*{item}{fg=workshopblue}
+\setbeamercolor{block title}{fg=white,bg=workshopblue}
+\setbeamercolor{block title example}{fg=white,bg=workshopblue}
+\setbeamercolor{block title alerted}{fg=white,bg=red}
+\setbeamercolor{block body}{fg=workshopblue,bg=gray!20!white}
+
+%% Fonts
+\usefonttheme{professionalfonts}
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\Large,series=\mdseries}
+\setbeamerfont{author}{size=\large}
+\setbeamerfont{date}{size=\normalsize}
+\setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+\setbeamerfont{framesubtitle}{size=\normalsize,shape=\itshape,series=\mdseries}
+\setbeamerfont{description item}{series=\bfseries}
+\setbeamerfont{caption}{size=\scriptsize}
+\setbeamerfont{section in toc}{size=\normalsize}
+\setbeamerfont{subsection in toc}{size=\small}
+\setbeamerfont{footline}{size=\tiny}
+\renewcommand<>{\emph}[1]{{\color{workshopblue}{\only#2{\bfseries}#1}}}
+
+%% Lists and tables of contents
+\setbeamertemplate{itemize item}{$\bullet$}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamertemplate{itemize subsubitem}{\guillemotright}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{caption}[numbered]
+\setbeamertemplate{section in toc}[sections numbered]
+\setbeamertemplate{subsection in toc}[subsections numbered]
+\setbeamertemplate{navigation symbols}{}
+\addtobeamertemplate{footnote}{}{\vspace{4ex}}
+
+%% Title page
+\setbeamertemplate{title page}{%
+  \setcounter{framenumber}{0}%
+  \vfill
+  \raggedright
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \vskip.6\baselineskip
+  {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+  \vskip1.2\baselineskip
+  {\color{workshopblue}\rule{3cm}{1.2pt}\par}
+  \vskip1.2\baselineskip
+  {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+  \vskip.3\baselineskip
+  {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+  \vfill
+}
+
+%% Frame title
+\setbeamertemplate{frametitle}{%
+  \vskip\dimexpr 9.2pt-.35em\relax
+  {\usebeamerfont{frametitle}\usebeamercolor[fg]{frametitle}\insertframetitle\par}
+  \vskip.25em
+  {\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle}
+}
+
+%% Footline: title, author, page number
+\setbeamertemplate{footline}{%
+  \ifnum\value{framenumber}=0\else
+    \begin{beamercolorbox}[wd=\paperwidth,ht=2.2ex,dp=1.75mm,leftskip=3.5mm,rightskip=1.75mm]{footline}%
+      \usebeamerfont{footline}\insertshorttitle\hfill
+      \textbf{\insertshortauthor}\hspace*{2em}\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  \fi
+}
+
+%% Outline at the start of every section and subsection
+\AtBeginSection[]{\begin{frame}<beamer>\tableofcontents[currentsection]\end{frame}}
+\AtBeginSubsection[]{\begin{frame}<beamer>\tableofcontents[currentsubsection]\end{frame}}
+
+\mode<all>
+\endinput
